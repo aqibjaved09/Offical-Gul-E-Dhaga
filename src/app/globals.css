@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+:root {
+  --linen: #f3ede1;
+  --ivory: #faf7f1;
+  --sand: #e8decb;
+  --border-warm: #dcd1be;
+  --blush: #d69e8f;
+  --blush-deep: #b56f5d;
+  --blush-soft: #f0dcd4;
+  --espresso: #2b1e14;
+  --cocoa: #645143;
+  --sage: #6b785f;
+}
+
+@theme inline {
+  --color-linen: var(--linen);
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-border-warm: var(--border-warm);
+  --color-blush: var(--blush);
+  --color-blush-deep: var(--blush-deep);
+  --color-blush-soft: var(--blush-soft);
+  --color-espresso: var(--espresso);
+  --color-cocoa: var(--cocoa);
+  --color-sage: var(--sage);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--linen);
+  color: var(--espresso);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--linen);
+  color: var(--espresso);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft subtle linen grain backdrop */
+.linen-texture {
+  background-color: var(--linen);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(214, 158, 143, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(232, 222, 203, 0.7) 0%, transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(214, 158, 143, 0.12) 0%, transparent 48%);
+}
+
+/* 3D Utility Classes */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+
+.translate-z-35 {
+  transform: translateZ(35px);
+}
+
+.shadow-warm-sm {
+  box-shadow: 0 8px 24px -10px rgba(43, 30, 20, 0.12), 0 2px 6px -2px rgba(43, 30, 20, 0.06);
+}
+
+.shadow-warm-lg {
+  box-shadow: 0 24px 54px -20px rgba(43, 30, 20, 0.22), 0 8px 20px -10px rgba(181, 111, 93, 0.14);
+}
+
+/* Marquee animation for brand highlights */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle floating motion */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-slow 6.8s ease-in-out infinite 1.2s;
+}
+
+/* Custom Order eye-catching bounce + live glow + subtle vibration + shimmer sweep */
+@keyframes custom-btn-pulse {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+    box-shadow:
+      0 10px 24px -8px rgba(157, 81, 64, 0.55),
+      0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  20% {
+    transform: translate(-1.5px, -5px) scale(1.035) rotate(-1.8deg);
+  }
+  28% {
+    transform: translate(1.5px, -6px) scale(1.04) rotate(1.8deg);
+  }
+  36% {
+    transform: translate(-1.2px, -6px) scale(1.04) rotate(-1.4deg);
+  }
+  44% {
+    transform: translate(1.2px, -5px) scale(1.035) rotate(1.4deg);
+    box-shadow:
+      0 20px 34px -10px rgba(157, 81, 64, 0.65),
+      0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  52% {
+    transform: translate(0px, -3px) scale(1.02) rotate(0deg);
+  }
+  70% {
+    transform: translate(0px, -1px) scale(1.01) rotate(0deg);
+    box-shadow:
+      0 12px 26px -8px rgba(157, 81, 64, 0.58),
+      0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes custom-btn-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  55%, 100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.btn-custom-pulse {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #c97761 0%, #9b4f3e 100%) !important;
+  color: #faf7f1 !important;
+  border-color: rgba(255, 250, 244, 0.45) !important;
+  animation: custom-btn-pulse 1.6s ease-in-out infinite;
+}
+
+.btn-custom-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 250, 244, 0.38),
+    transparent
+  );
+  animation: custom-btn-shimmer 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-custom-pulse svg {
+  color: #faf7f1 !important;
+}
+
+.btn-custom-pulse:hover {
+  animation-play-state: paused;
+  background: linear-gradient(135deg, #2b1e14 0%, #4a3426 100%) !important;
+  transform: translateY(-4px) scale(1.04);
+}
+
+/* Floating WhatsApp gentle buzz / vibration */
+@keyframes whatsapp-vibe {
+  0%, 72%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    box-shadow: 0 10px 26px -8px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  76% {
+    transform: translate(-1.5px, -2px) rotate(-3deg) scale(1.05);
+  }
+  80% {
+    transform: translate(1.5px, -2px) rotate(3deg) scale(1.05);
+  }
+  84% {
+    transform: translate(-1.5px, -2px) rotate(-2.5deg) scale(1.05);
+  }
+  88% {
+    transform: translate(1.5px, -2px) rotate(2.5deg) scale(1.05);
+    box-shadow: 0 14px 30px -8px rgba(37, 211, 102, 0.55), 0 0 0 9px rgba(37, 211, 102, 0);
+  }
+  92% {
+    transform: translate(0, -1px) rotate(0deg) scale(1.02);
+  }
+}
+
+.btn-whatsapp-vibe {
+  animation: whatsapp-vibe 2.6s ease-in-out infinite;
+}
+
+.btn-whatsapp-vibe:hover {
+  animation-play-state: paused;
+}
+
+/* Header Brand Logo draw-on / bloom reveal loop (inspired by reference video) */
+@keyframes logo-flower-bloom {
+  0%, 2% {
+    clip-path: inset(100% 0% 0% 0%);
+    opacity: 0;
+    transform: translateY(4px) scale(0.92) rotate(-4deg);
+  }
+  26% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    transform: translateY(0px) scale(1.04) rotate(1.5deg);
+  }
+  34%, 86% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  96%, 100% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 0;
+    transform: translateY(-2px) scale(0.98) rotate(0deg);
+  }
+}
+
+@keyframes logo-wordmark-write {
+  0%, 10% {
+    clip-path: inset(0% 100% 0% 0%);
+    opacity: 0;
+    transform: translateX(-3px);
+  }
+  14% {
+    opacity: 1;
+  }
+  44%, 86% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    transform: translateX(0px);
+  }
+  96%, 100% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 0;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes logo-tagline-reveal {
+  0%, 30% {
+    clip-path: inset(0% 100% 0% 0%);
+    opacity: 0;
+    letter-spacing: 0.34em;
+  }
+  52%, 86% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 0.85;
+    letter-spacing: 0.26em;
+  }
+  96%, 100% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 0;
+    letter-spacing: 0.26em;
+  }
+}
+
+.animate-logo-flower {
+  animation: logo-flower-bloom 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: clip-path, transform, opacity;
+}
+
+.animate-logo-wordmark {
+  animation: logo-wordmark-write 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: clip-path, transform, opacity;
+}
+
+.animate-logo-tagline {
+  animation: logo-tagline-reveal 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: clip-path, opacity;
+}
+
+.group:hover .animate-logo-flower,
+.group:hover .animate-logo-wordmark,
+.group:hover .animate-logo-tagline {
+  animation: none;
+  clip-path: inset(0% 0% 0% 0%);
+  opacity: 1;
+  transform: none;
+}
